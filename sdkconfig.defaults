@@ -1,0 +1,34 @@
+# --- Flash size: ESP32-C3 Super Mini has 4 MB flash ---
+# (default is 2 MB which is too small for our partition table)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# --- Partition Table ---
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# --- WiFi: enable SoftAP support ---
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=y
+
+# --- LWIP: DHCP server + DNS ---
+CONFIG_LWIP_DHCPS=y
+
+# --- HTTP Server tuning ---
+# Allow more simultaneous connections (captive portal gets many)
+CONFIG_ESP_HTTP_SERVER_MAX_OPEN_SOCKETS=13
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=512
+
+# --- Main task stack (bigger because we init many modules) ---
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# --- FreeRTOS tick rate: 1000 Hz gives 1ms resolution ---
+CONFIG_FREERTOS_HZ=1000
+
+# --- Logging: show INFO level by default ---
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+
+# --- cJSON: already built into ESP-IDF, no extra config needed ---
+
+# --- LittleFS: set by the joltwallet component automatically ---

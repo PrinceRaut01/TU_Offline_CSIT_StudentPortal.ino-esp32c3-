@@ -1,0 +1,34 @@
+{
+  "configurations": [
+    {
+      "name": "ESP-IDF (ESP32-C3 RISC-V)",
+      "compilerPath": "C:\\Espressif\\tools\\riscv32-esp-elf\\esp-13.2.0_20240530\\riscv32-esp-elf\\bin\\riscv32-esp-elf-gcc.exe",
+      "compileCommands": "${config:idf.buildPath}/compile_commands.json",
+      "intelliSenseMode": "gcc-x86",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/components/event_logger/include",
+        "${workspaceFolder}/components/stats_manager/include",
+        "${workspaceFolder}/components/storage_manager/include",
+        "${workspaceFolder}/components/wifi_manager/include",
+        "${workspaceFolder}/components/dns_server/include",
+        "${workspaceFolder}/components/html_renderer/include",
+        "${workspaceFolder}/components/pdf_manager/include",
+        "${workspaceFolder}/components/csv_manager/include",
+        "${workspaceFolder}/components/oled_manager/include",
+        "${workspaceFolder}/components/http_server/include"
+      ],
+      "defines": [
+        "ESP_PLATFORM",
+        "IDF_VER=\"5.3.1\""
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}"
+        ],
+        "limitSymbolsToIncludedHeaders": false
+      }
+    }
+  ],
+  "version": 4
+}
